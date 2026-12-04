@@ -37,7 +37,8 @@ const pairEmbed = (str) => {
     const idx = pairIndex.get(text[i] + text[i + 1]);
     if (idx !== undefined) ++counts[idx];
   }
-  return [...l2(counts.map(Math.log1p)), ...bitEmbed(str)];
+  // For nonzero components, cosine weights pairs 80% and bytes 20%.
+  return l2([...l2(counts.map(Math.log1p)), ...bitEmbed(str).map(x => x * 0.5)]);
 };
 
 const pairEmbedSmall = (str) => {
@@ -51,7 +52,8 @@ const pairEmbedSmall = (str) => {
     const idx = pairSmallIndex.get(key);
     if (idx !== undefined) ++counts[idx];
   }
-  return [...l2(counts.map(Math.log1p)), ...bitEmbed(str)];
+  // For nonzero components, cosine weights pairs 80% and bytes 20%.
+  return l2([...l2(counts.map(Math.log1p)), ...bitEmbed(str).map(x => x * 0.5)]);
 };
 
 const pairLatinEmbed = (str) => {
@@ -64,7 +66,8 @@ const pairLatinEmbed = (str) => {
     const idx = pairLatinIndex.get(text[i] + text[i + 1]);
     if (idx !== undefined) ++counts[idx];
   }
-  return [...l2(counts.map(Math.log1p)), ...bitEmbed(str)];
+  // For nonzero components, cosine weights pairs 80% and bytes 20%.
+  return l2([...l2(counts.map(Math.log1p)), ...bitEmbed(str).map(x => x * 0.5)]);
 };
 
 const pairLatinEmbedSmall = (str) => {
@@ -81,5 +84,6 @@ const pairLatinEmbedSmall = (str) => {
     const idx = pairLatinSmallIndex.get(key);
     if (idx !== undefined) ++counts[idx];
   }
-  return [...l2(counts.map(Math.log1p)), ...bitEmbed(str)];
+  // For nonzero components, cosine weights pairs 80% and bytes 20%.
+  return l2([...l2(counts.map(Math.log1p)), ...bitEmbed(str).map(x => x * 0.5)]);
 };
