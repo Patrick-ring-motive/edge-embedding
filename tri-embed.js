@@ -112,9 +112,13 @@ const embed = (str, trigramWeight = 1) => {
     const trigrams = trigramEmbed(str);
     const bytes = byteEmbed(str);
 
-    return l2([
+    const characters = l2([
         ...pairs,
-        ...trigrams.map(x => x * trigramWeight),
+        ...trigrams.map(x => x * trigramWeight)
+    ]);
+
+    return l2([
+        ...characters,
         ...bytes.map(x => x * 0.5)
     ]);
 };
